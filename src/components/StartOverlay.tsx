@@ -56,10 +56,10 @@ export function StartOverlay({
         {/* Preset Map Selector */}
         <div className="mt-5">
           <div className="flex items-center justify-between mb-2">
-            <label className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]">
+            <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]">
               <Map className="h-3.5 w-3.5 text-[#38bdf8]" aria-hidden="true" />
               Arena Preset
-            </label>
+            </span>
             {typeof bestScore === "number" && bestScore > 0 && (
               <span className="font-mono text-xs text-[#a78bfa] tabular-nums">
                 Best: {bestScore}

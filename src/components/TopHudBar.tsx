@@ -44,7 +44,7 @@ export function TopHudBar({
     hpPercent > 50 ? "text-[#22c55e]" : hpPercent > 25 ? "text-[#f59e0b]" : "text-[#ef4444]";
 
   return (
-    <header className="h-13 shrink-0 border-b border-[var(--color-border)] bg-[var(--color-card)] px-3 sm:px-4 flex items-center justify-between gap-2 overflow-x-auto">
+    <header className="h-13 shrink-0 border-b border-[var(--color-border)] bg-[var(--color-card)] px-3 sm:px-4 flex items-center justify-between gap-2 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {/* Brand & Map */}
       <div className="flex items-center gap-2.5 shrink-0">
         <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#22c55e]/40 bg-[#22c55e]/12 text-[#22c55e]">

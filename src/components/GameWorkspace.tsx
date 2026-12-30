@@ -35,12 +35,20 @@ const VIZ_CYCLE: readonly VisualizerMode[] = ["heatmap", "path", "off"];
 const STORAGE_SCORES_KEY = "pathforge:best-scores:v1";
 const STORAGE_MUTE_KEY = "pathforge:muted:v1";
 
-function createInitialSimulation(map: MapDefinition): PathForgeSimulation {
-  return new PathForgeSimulation({
+function createInitialHudSnapshot(map: MapDefinition): HudSnapshot {
+  const snapshot = new PathForgeSimulation({
     map,
     seed: map.defaultSeed,
     algorithm: "astar",
-  });
+  }).getHudSnapshot();
+  // Keep SSR/client initial text deterministic (live timing updates after mount)
+  return {
+    ...snapshot,
+    pathMetrics: {
+      ...snapshot.pathMetrics,
+      durationMs: 0,
+    },
+  };
 }
 
 function readBestScores(): Record<string, number> {
@@ -80,9 +88,7 @@ export function GameWorkspace() {
   const [selectedPresetId, setSelectedPresetId] = useState(defaultPreset.id);
   const [activeMap, setActiveMap] = useState<MapDefinition>(defaultPreset);
   const [seedInput, setSeedInput] = useState(defaultPreset.defaultSeed);
-  const [hud, setHud] = useState<HudSnapshot>(() =>
-    createInitialSimulation(defaultPreset).getHudSnapshot()
-  );
+  const [hud, setHud] = useState<HudSnapshot>(() => createInitialHudSnapshot(defaultPreset));
   const [fps, setFps] = useState(60);
   const [visualizerMode, setVisualizerMode] = useState<VisualizerMode>("heatmap");
   const [selectedTool, setSelectedTool] = useState<TowerType | null>("pulse");
@@ -286,7 +292,7 @@ export function GameWorkspace() {
     });
 
     loopRef.current = loop;
-    const rect = stage.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     loop.resize(rect.width, rect.height);
     loop.start();
 
@@ -308,7 +314,7 @@ export function GameWorkspace() {
       if (!entry) return;
       loop.resize(entry.contentRect.width, entry.contentRect.height);
     });
-    ro.observe(stage);
+    ro.observe(canvas);
 
     return () => {
       ro.disconnect();
@@ -665,8 +671,8 @@ export function GameWorkspace() {
 
       <div className="relative flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden">
         {/* Tactical Canvas Stage */}
-        <main className="relative flex-1 min-h-0 flex flex-col bg-[var(--color-canvas-bg)]">
-          <div ref={stageRef} className="relative flex-1 min-h-0 p-2 sm:p-3">
+        <main className="relative flex-1 min-w-0 min-h-0 flex flex-col bg-[var(--color-canvas-bg)]">
+          <div ref={stageRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden p-2 sm:p-3">
             <canvas
               ref={canvasRef}
               onPointerMove={handlePointerMove}
@@ -761,8 +767,8 @@ export function GameWorkspace() {
         <div
           className={`${
             mobileInspectorOpen
-              ? "absolute inset-y-0 right-0 z-20 w-[304px] max-w-[90vw] shadow-2xl flex"
-              : "hidden lg:flex"
+              ? "absolute inset-y-0 right-0 z-20 w-[304px] max-w-[90vw] shadow-2xl flex shrink-0"
+              : "hidden lg:flex shrink-0"
           }`}
         >
           <AlgoInspectorPanel
