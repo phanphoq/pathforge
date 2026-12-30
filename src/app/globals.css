@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --color-background: #0f172a;
+  --color-canvas-bg: #090e1a;
+  --color-card: #1b2336;
+  --color-muted: #272f42;
+  --color-foreground: #f8fafc;
+  --color-muted-foreground: #94a3b8;
+  --color-border: #334155;
+  --color-border-strong: #475569;
+  --color-accent: #22c55e;
+  --color-on-accent: #0f172a;
+  --color-viz-visited: #38bdf8;
+  --color-terrain-slow: #d97706;
+  --color-destructive: #ef4444;
+  --color-pulse: #f59e0b;
+  --color-cryo: #06b6d4;
+  --color-railgun: #a78bfa;
+}
+
+@theme inline {
+  --color-bg: var(--color-background);
+  --color-canvas: var(--color-canvas-bg);
+  --color-surface: var(--color-card);
+  --color-surface-muted: var(--color-muted);
+  --color-fg: var(--color-foreground);
+  --color-fg-muted: var(--color-muted-foreground);
+  --color-line: var(--color-border);
+  --color-accent: var(--color-accent);
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  color-scheme: dark;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
